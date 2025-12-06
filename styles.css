@@ -1,0 +1,158 @@
+:root {
+    --primary-color: #25D366; /* WhatsApp Green (Button color) */
+    --purple-blue: #5945C5; /* New color for Title and Footer */
+    --text-color: #333;
+    --background-color: #f4f4f9; 
+    --shape-color: #FFC300; /* Yellow for the delivery shape */
+}
+
+/* Base Styles */
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    text-align: center;
+}
+
+header {
+    background-color: #fff;
+    padding: 20px 0;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* CHANGE 1: Title color changed to purple bluish */
+h1 {
+    font-size: 2.5em;
+    color: var(--purple-blue); 
+    margin: 0;
+    font-weight: 700;
+}
+
+main {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* Tagline */
+.tagline {
+    font-size: 1.3em;
+    margin-bottom: 30px;
+    max-width: 600px;
+    line-height: 1.5;
+    font-weight: 400;
+    color: #444; 
+}
+
+/* Order Button (CTA) - Added relative position for the shine effect */
+.order-button {
+    display: inline-block;
+    position: relative; /* CRUCIAL for positioning the shine */
+    overflow: hidden; /* CRUCIAL to hide the shine outside the button */
+    background-color: var(--primary-color);
+    color: #fff;
+    padding: 15px 30px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-size: 1.5em;
+    font-weight: 600;
+    margin-bottom: 40px;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    z-index: 1; /* Ensures button content is above the shine */
+}
+
+.order-button:hover {
+    background-color: #1DB857; /* Slightly darker green on hover */
+    transform: translateY(-2px);
+}
+
+.order-button i {
+    margin-right: 10px;
+}
+
+/* CHANGE 3: Shine Effect Implementation */
+.order-button .shine {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 2; /* Below button text (z-index of 1 for the icon/text) */
+    opacity: 0.15; /* Low opacity */
+    
+    /* Creates the light streak (white gradient) */
+    background: linear-gradient(
+        to right, 
+        transparent 0%, 
+        rgba(255, 255, 255, 0.9) 50%, 
+        transparent 100%
+    );
+    
+    /* Animation setup */
+    transform: translateX(-100%); /* Start position (far left) */
+    animation: shine-sweep 3.5s infinite ease-in-out; /* Infinite, slow, right-to-left animation */
+}
+
+@keyframes shine-sweep {
+    0% { transform: translateX(-100%); } /* Start outside the button on the left */
+    50% { transform: translateX(100%); }  /* End outside the button on the right */
+    100% { transform: translateX(-100%); } /* Return to start (repeat) */
+}
+
+/* Delivery Shape */
+.delivery-shape {
+    background-color: var(--shape-color);
+    padding: 20px 30px;
+    border-radius: 20px; 
+    position: relative;
+    max-width: 350px;
+    margin-top: 20px;
+    transform: skewX(-5deg); 
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.delivery-text {
+    font-size: 1.1em;
+    color: #000;
+    margin: 0;
+    font-weight: 600;
+    transform: skewX(5deg);
+}
+
+/* CHANGE 2: Footer color changed to purple bluish */
+footer {
+    background-color: var(--purple-blue); 
+    color: #fff;
+    padding: 15px 0;
+    margin-top: auto; 
+    width: 100%;
+    font-size: 0.9em;
+    font-weight: 600; 
+}
+
+footer p {
+    margin: 0;
+}
+
+/* Responsive adjustments for mobile view */
+@media (max-width: 600px) {
+    h1 {
+        font-size: 2em;
+    }
+    .tagline {
+        font-size: 1.1em;
+    }
+    .order-button {
+        font-size: 1.2em;
+        padding: 12px 24px;
+    }
+}
